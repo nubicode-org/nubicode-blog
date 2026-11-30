@@ -157,6 +157,32 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "speed-up-business-processes-without-bigger-cloud-bill": {
+    cover: { label: "Cloud + FinOps", title: "Speed up business processes without a bigger cloud\u00a0bill", accent: "Faster is usually waiting less, not paying more.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Faster at flat cost: the order of work", "Remove waiting and repetition first; capacity is the last lever",
+      [
+        node(60, 175, 200, 110, "1. Measure", ["lead time", "queue time"]),
+        node(290, 175, 200, 110, "2. Remove waiting", ["caches", "parallel steps", "fast scaling"], "accent"),
+        node(520, 175, 200, 110, "3. Remove repeats", ["reuse results", "fewer hops", "automate hand-offs"], "accent"),
+        node(750, 175, 200, 110, "4. Better price-perf", ["Graviton", "Spot", "right-size"]),
+        node(980, 175, 160, 110, "5. Guard it", ["budgets", "cost per unit"], "code"),
+        arrow([[260, 230], [290, 230]]),
+        arrow([[490, 230], [520, 230]]),
+        arrow([[720, 230], [750, 230]]),
+        arrow([[950, 230], [980, 230]]),
+        group(60, 340, 1080, 220, "Public results, reported by the companies"),
+        pill(80, 390, 245, 1, "Prime Video", "about 90% lower cost"),
+        pill(345, 390, 245, 2, "BMW", "$1M+ a year saved"),
+        pill(610, 390, 245, 3, "Slack", "about 12% lower EKS compute"),
+        pill(875, 390, 245, 4, "HP PrintOS", "40% better node utilization"),
+        pill(80, 480, 245, 5, "Armakuni", "EC2 spend down about 57%"),
+        pill(345, 480, 245, 6, "Pix4D", "20% lower compute, Graviton"),
+        pill(610, 480, 245, 7, "Flipster", "latency down up to 40%"),
+        pill(875, 480, 245, 8, "Your process", "measure first, then decide"),
+      ].join("")],
+    alt: "Diagram of the order of work for making a process faster without raising the cloud bill: 1 measure lead time and queue time, 2 remove waiting with caches, parallel steps and fast scaling, 3 remove repeated work and extra hops and automate hand-offs, 4 buy better price-performance with Graviton, Spot and right-sizing, 5 guard the gain with budgets and a cost-per-unit metric. Below, public results reported by companies: Prime Video about 90% lower cost, BMW over one million dollars a year saved with Karpenter, Slack about 12% lower EKS compute cost, HP PrintOS 40% better node utilization, Armakuni EC2 spend down about 57%, Pix4D 20% lower compute cost with Graviton, and Flipster latency down up to 40%.",
+    caption: "Measure first, remove waiting and repetition next, buy better price-performance after that; adding capacity comes last.",
+  },
   "bedrock-prompt-caching-faq-chatbot-guardrails": {
     cover: { label: "Amazon Bedrock", title: "Cut Bedrock chatbot costs: prompt caching, semantic cache,\u00a0guardrails", accent: "Pay for the same answer once.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Bedrock FAQ chatbot: cache the repeats", "Guardrails first, a semantic cache second, then a model with a cached prefix",
