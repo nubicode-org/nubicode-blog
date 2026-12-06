@@ -157,6 +157,30 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "how-to-choose-the-right-ai-advisor": {
+    cover: { label: "AI advisory", title: "How to choose the right AI advisor: 9 questions to\u00a0ask", accent: "Ask for the architecture, not the demo.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Choosing an AI advisor: four tests", "Test any advisor on the same nine questions, including us",
+      [
+        group(60, 140, 330, 400, "What to test"),
+        node(80, 175, 290, 76, "Independence", ["any model, any vendor"]),
+        node(80, 265, 290, 76, "Evidence", ["your data, your test set"]),
+        node(80, 355, 290, 76, "Safety", ["data, agents, compliance"]),
+        node(80, 445, 290, 76, "Delivery + cost", ["ships, hands over, budgets"]),
+        group(430, 140, 710, 400, "Where it shows in NubiCode's published work"),
+        node(450, 175, 670, 76, "LiteLLM gateway: Claude API, Bedrock, self-hosted models", ["switching is configuration, not a rewrite"], "accent"),
+        node(450, 265, 670, 76, "Model choice from a fixed set of real examples", ["quality bar and cost per task set first"], "code"),
+        node(450, 355, 670, 76, "Sandboxed agents, MCP gateway, PII guardrails", ["ISO \u00b7 HIPAA \u00b7 SOC 2 \u00b7 PCI environments"]),
+        node(450, 445, 670, 76, "GitOps delivery, caching, routing and budgets", ["your team can run it without us"]),
+        arrow([[370, 213], [450, 213]]),
+        arrow([[370, 303], [450, 303]]),
+        arrow([[370, 393], [450, 393]]),
+        arrow([[370, 483], [450, 483]]),
+        text(60, 590, "THE RULE", { size: 11.5, weight: 700, fill: T.accent, ls: 0.08 }),
+        node(60, 604, 1080, 56, "Ask every advisor for architecture, references and a cost-per-task number", [], "accent"),
+      ].join("")],
+    alt: "Diagram of four tests for choosing an AI advisor and where each shows in NubiCode's published work. Independence, meaning any model and any vendor, shows in a LiteLLM gateway across the Claude API, Amazon Bedrock and self-hosted models, where switching is configuration. Evidence, meaning your data and your test set, shows in choosing models from a fixed set of real examples with a quality bar and cost per task set first. Safety, meaning data, agents and compliance, shows in sandboxed agents, an MCP gateway and PII guardrails, in ISO, HIPAA, SOC 2 and PCI environments. Delivery and cost shows in GitOps delivery, caching, routing and budgets, so your team can run it without the advisor. The rule underneath: ask every advisor for architecture, references and a cost-per-task number.",
+    caption: "Four things to test in any AI advisor, and where each shows up in NubiCode's published work.",
+  },
   "ai-speed-up-business-processes-low-cost": {
     cover: { label: "AI + FinOps", title: "Speed up business processes with AI without a bigger\u00a0bill", accent: "Draft with AI. Review with people. Count every token.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "AI-assisted process: fast and cheap by design", "Cheap steps first, a person reviews, and every task has a cost",
