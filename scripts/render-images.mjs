@@ -159,8 +159,8 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
-  "where-to-use-ai-workflow-customer-service": {
-    cover: { label: "AI spend", title: "Companies put $30–⁠40B into GenAI. 95% got zero return.", hl: "95% got zero return.", accent: "Here’s how to avoid it.", chips: ["Source: MIT NANDA, State of AI in Business 2025", "Where AI helps, and where to skip it"], sub: "blog.nubicode.com" },
+  "where-to-use-ai-small-business": {
+    cover: { label: "Small business · AI spend", title: "24% of small businesses using AI haven’t seen a return yet.", hl: "haven’t seen a return yet.", accent: "Here’s how to pay only for AI that pays.", chips: ["Bluevine survey of 942 US small businesses, 2026", "36% of software licenses go unused · Zylo 2026"], sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Where AI pays off", "Four yes answers before a task gets AI",
       [
         node(60, 150, 190, 96, "Volume?", ["same task,", "many times a week"]),
