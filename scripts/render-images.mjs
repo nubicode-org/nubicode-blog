@@ -157,6 +157,36 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "where-to-use-ai-workflow-customer-service": {
+    cover: { label: "AI strategy", title: "Where AI helps your workflow and customers, and where to skip it", accent: "Four yes answers before you spend on AI.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Where AI pays off", "Four yes answers before a task gets AI",
+      [
+        node(60, 150, 190, 96, "Volume?", ["same task,", "many times a week"]),
+        node(280, 150, 190, 96, "Beyond a rule?", ["free text, language,", "loose judgment"]),
+        node(500, 150, 190, 96, "Quick to check?", ["a person verifies", "in seconds"]),
+        node(720, 150, 190, 96, "Cheap if wrong?", ["reversible, no money,", "no rights at stake"]),
+        node(950, 150, 190, 96, "Use AI", ["AI drafts, person approves", "cost per task logged"], "accent"),
+        arrow([[250, 198], [280, 198]]),
+        arrow([[470, 198], [500, 198]]),
+        arrow([[690, 198], [720, 198]]),
+        arrow([[910, 198], [950, 198]]),
+        text(600, 134, "YES → next question", { size: 11.5, weight: 700, fill: T.accent, ls: 0.08, anchor: "middle" }),
+        arrow([[155, 246], [155, 330]], { label: "no", color: T.ink3, lx: 155, ly: 288 }),
+        arrow([[375, 246], [375, 330]], { label: "no", color: T.ink3, lx: 375, ly: 288 }),
+        arrow([[595, 246], [595, 330]], { label: "no", color: T.ink3, lx: 595, ly: 288 }),
+        arrow([[815, 246], [815, 330]], { label: "no", color: T.ink3, lx: 815, ly: 288 }),
+        node(60, 330, 190, 96, "Don't use AI", ["by hand or", "a scheduled job"], "muted"),
+        node(280, 330, 190, 96, "Rule or lookup", ["template, workflow,", "plain API call"], "muted"),
+        node(500, 330, 190, 96, "Fix the process", ["define a good result", "before automating"], "muted"),
+        node(720, 330, 190, 96, "Person decides", ["AI drafts or", "summarizes only"]),
+        group(60, 470, 1080, 150, "Customer care: two extra rules and one number to watch"),
+        pill(80, 530, 330, 1, "Always a way out", "a visible path to a person"),
+        pill(435, 530, 330, 2, "AI never commits", "refunds, exceptions, policy"),
+        pill(790, 530, 330, 3, "Watch the repeat rate", "customers back with the same issue"),
+      ].join("")],
+    alt: "Decision diagram titled four yes answers before you spend on AI. A task passes four gates from left to right. Gate one asks whether there is enough volume, meaning the same task many times a week; if not, do not use AI and do it by hand or with a scheduled job. Gate two asks whether the task is beyond a rule, meaning free text, language or loose judgment; if not, use a rule or lookup such as a template, a workflow or a plain API call. Gate three asks whether a result is quick to check, meaning a person verifies it in seconds; if not, fix the process and define a good result before automating. Gate four asks whether a wrong answer is cheap, meaning reversible with no money or rights at stake; if not, a person decides and AI only drafts or summarizes. A task that passes all four uses AI: AI drafts, a person approves, and cost per task is logged. Below, two extra rules for customer care: always offer a visible path to a person, never let AI commit refunds, exceptions or policy, and watch how many customers come back with the same problem.",
+    caption: "Four yes answers before a task gets AI. Any no points to something cheaper: a rule, a process fix or a person.",
+  },
   "how-to-choose-the-right-ai-advisor": {
     cover: { label: "AI advisory", title: "How to choose the right AI advisor: 9 questions to\u00a0ask", accent: "Ask for the architecture, not the demo.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Choosing an AI advisor: four tests", "Test any advisor on the same nine questions, including us",
