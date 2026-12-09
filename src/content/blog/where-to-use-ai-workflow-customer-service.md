@@ -5,9 +5,11 @@ pubDate: 2026-12-09
 tags: [ai-infrastructure, llm, finops, ai-agents, customer-service]
 proof: [PP-08, PP-10, PP-12, PP-15, PP-17]
 image: /images/where-to-use-ai-workflow-customer-service/cover.png
-imageAlt: "Where AI helps your workflow and customers, and where to skip it — Four yes answers before you spend on AI."
-tldr: "Spend on AI only where four answers are yes: the task happens often, a rule or lookup cannot do it, a person can check the result quickly, and a wrong answer is cheap to fix. In customer care, add two rules: always show a path to a person, and never let AI commit the company to money or policy. Everything else is a rule, an integration or a person's job. NubiCode helps US teams run this test on their own processes, build the parts that pass it, and leave the rest alone."
+imageAlt: "Companies put $30–40B into GenAI. 95% got zero return. Here's how to avoid it. Source: MIT NANDA, State of AI in Business 2025."
+tldr: "MIT NANDA's 2025 report finds 95% of organizations getting zero return on $30–40 billion of generative AI investment. Spend on AI only where four answers are yes: the task happens often, a rule or lookup cannot do it, a person can check the result quickly, and a wrong answer is cheap to fix. In customer care, add two rules: always show a path to a person, and never let AI commit the company to money or policy. Everything else is a rule, an integration or a person's job. NubiCode helps US teams run this test on their own processes, build the parts that pass it, and leave the rest alone."
 ---
+
+MIT NANDA's 2025 report [The GenAI Divide: State of AI in Business](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) puts enterprise investment in generative AI at $30–40 billion and finds that 95% of organizations are getting zero return from it, counting success as a marked and sustained productivity or P&L impact. It is one study, built from interviews, a survey and public deployments, but the pattern is familiar: money goes into pilots that never change how work gets done.
 
 Most AI money that goes to waste is spent on tasks that did not need AI: a status lookup wrapped in a chatbot, a low-volume report nobody checks, a cancellation flow where the customer wanted a person. The return comes from a narrower set of work: frequent, language-heavy tasks that a person can check in seconds and where a mistake is cheap to undo.
 
@@ -158,6 +160,9 @@ We would run the four questions before choosing any tool or vendor, not after a 
 
 **How do I know if a task is a good fit for AI?**
 Ask four questions: does it happen often, is it beyond what a rule or lookup can do, can a person check the result in seconds, and is a wrong answer cheap to fix? If all four are yes, start with AI drafting and a person approving. Any no points to a cheaper option.
+
+**How much money do companies waste on AI?**
+MIT NANDA's 2025 report estimates $30–40 billion of enterprise investment in generative AI and finds 95% of organizations getting zero return, meaning no marked and sustained productivity or P&L impact. Most of the loss comes from pilots on tasks that a rule, a better process or a person would have handled better.
 
 **Where should AI not be used in customer service?**
 Complaints, cancellations, billing disputes, hardship and bereavement, and anything that commits the company to a refund, an exception or a policy interpretation. Use AI there to help the agent, not to answer the customer.

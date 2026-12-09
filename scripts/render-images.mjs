@@ -101,7 +101,9 @@ function diagramPage(W, H, eyebrow, title, body) {
   return `<!doctype html><html><head>${head}</head><body>${svg}</body></html>`;
 }
 
-function coverPage({ label, title, accent, sub, chips = [] }) {
+function coverPage({ label, title, accent, sub, chips = [], hl }) {
+  // optional `hl`: a substring of the title drawn in the accent color (e.g. a headline number)
+  const h1 = hl ? esc(title).replace(esc(hl), `<span style="color:${T.accent}">${esc(hl)}</span>`) : esc(title);
   return `<!doctype html><html><head>${head}<style>
   body{width:1200px;height:627px;position:relative;
     background:radial-gradient(700px 480px at 8% 0%,rgba(71,104,242,.20),transparent 62%),
@@ -121,7 +123,7 @@ function coverPage({ label, title, accent, sub, chips = [] }) {
   .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
   .foot img{height:44px;display:block}.foot span{font-size:17px;font-weight:600;color:${T.ink2}}
   </style></head><body><div class="panel">
-  <div class="label">${esc(label)}</div><h1>${esc(title)}</h1><div class="accent">${esc(accent)}</div>${chips.length ? `<div class="chips">${chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
+  <div class="label">${esc(label)}</div><h1>${h1}</h1><div class="accent">${esc(accent)}</div>${chips.length ? `<div class="chips">${chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
   <div class="foot"><img src="${LOGO}" alt=""><span>${esc(sub)}</span></div></div></body></html>`;
 }
 
@@ -158,7 +160,7 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 // ---------- per-post content ----------
 const posts = {
   "where-to-use-ai-workflow-customer-service": {
-    cover: { label: "AI strategy", title: "Where AI helps your workflow and customers, and where to skip it", accent: "Four yes answers before you spend on AI.", sub: "blog.nubicode.com" },
+    cover: { label: "AI spend", title: "Companies put $30–⁠40B into GenAI. 95% got zero return.", hl: "95% got zero return.", accent: "Here’s how to avoid it.", chips: ["Source: MIT NANDA, State of AI in Business 2025", "Where AI helps, and where to skip it"], sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Where AI pays off", "Four yes answers before a task gets AI",
       [
         node(60, 150, 190, 96, "Volume?", ["same task,", "many times a week"]),
