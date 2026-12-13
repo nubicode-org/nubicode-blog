@@ -159,6 +159,34 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "gpt-6-3-astra-vs-gpt-6-2-astra": {
+    cover: { label: "OpenAI", title: "GPT-6.3 Astra vs GPT-6.2 Astra: what changed and what to\u00a0test", accent: "Same price per token. Test the cost per task.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "GPT-6.2 Astra to GPT-6.3 Astra, as reported at launch", "Native audio and video, a Persistent mode, same API price",
+      [
+        text(310, 162, "GPT-6.2 ASTRA \u00b7 NOV 17", { size: 11.5, weight: 700, fill: T.ink3, ls: 0.08 }),
+        text(740, 162, "GPT-6.3 ASTRA \u00b7 DEC 11", { size: 11.5, weight: 700, fill: T.accent, ls: 0.08 }),
+        node(60, 175, 220, 76, "Audio + video", ["what the model takes in"]),
+        node(310, 175, 400, 76, "Transcripts and still frames", ["sound and video converted first"], "muted"),
+        node(740, 175, 400, 76, "Native audio and video input", ["a first for OpenAI"], "accent"),
+        arrow([[710, 213], [740, 213]]),
+        node(60, 265, 220, 76, "Long-running work", ["one request, much longer"]),
+        node(310, 265, 400, 76, "Standard requests", ["no persistent mode"], "muted"),
+        node(740, 265, 400, 76, "Persistent mode", ["Codex + Responses API, about a day"], "accent"),
+        arrow([[710, 303], [740, 303]]),
+        node(60, 355, 220, 76, "Speed + usage", ["per OpenAI"]),
+        node(310, 355, 400, 76, "Baseline", ["baseline ChatGPT usage"], "muted"),
+        node(740, 355, 400, 76, "About 25% faster, 3x usage", ["Plus, Pro, Business in ChatGPT"], "accent"),
+        arrow([[710, 393], [740, 393]]),
+        node(60, 445, 220, 76, "API price", ["per 1M tokens"]),
+        node(310, 445, 400, 76, "$8 input, $40 output", ["as reported"], "muted"),
+        node(740, 445, 400, 76, "Unchanged", ["cost per task can still change"], "code"),
+        arrow([[710, 483], [740, 483]]),
+        text(60, 590, "BEFORE YOU SWITCH", { size: 11.5, weight: 700, fill: T.accent, ls: 0.08 }),
+        node(60, 604, 1080, 56, "Gateway alias, 100 real examples, cost per task, previous model as fallback", [], "accent"),
+      ].join("")],
+    alt: "Diagram comparing GPT-6.2 Astra, launched November 17, with GPT-6.3 Astra, launched December 11, as reported at launch. Audio and video: 6.2 worked from transcripts and still frames, 6.3 takes audio and video natively, a first for OpenAI. Long-running work: 6.2 used standard requests, 6.3 adds a Persistent mode in Codex and the Responses API lasting about a day. Speed and usage: 6.3 is about 25 percent faster per OpenAI, with three times the usage in ChatGPT for Plus, Pro and Business. API price: reported at 8 dollars input and 40 dollars output per million tokens, unchanged, though cost per task can still change. Before you switch: use a gateway alias, test 100 real examples, measure cost per task and keep the previous model as a fallback.",
+    caption: "What changed between GPT-6.2 Astra and GPT-6.3 Astra, as reported at launch. The API price per token did not change.",
+  },
   "where-to-use-ai-small-business": {
     cover: { label: "Small business · AI spend", title: "24% of small businesses using AI haven’t seen a return yet.", hl: "haven’t seen a return yet.", accent: "Here’s how to pay only for AI that pays.", chips: ["Bluevine survey of 942 US small businesses, 2026", "36% of software licenses go unused · Zylo 2026"], sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Where AI pays off", "Four yes answers before a task gets AI",
