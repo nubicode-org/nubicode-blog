@@ -159,6 +159,30 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "kubernetes-game-server-security-low-latency-rocket-league": {
+    cover: { label: "Kubernetes \u00b7 Games", title: "Secure game servers on Kubernetes without adding\u00a0ping", accent: "Rocket League as the yardstick.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Game servers on Kubernetes", "Security and low ping are separate jobs on the same path",
+      [
+        group(60, 130, 1080, 170, "Player path, UDP"),
+        node(90, 165, 210, 100, "Player", ["game client", "UDP to IP:port"]),
+        node(350, 165, 210, 100, "Edge", ["Shield, optional", "Global Accelerator"]),
+        node(610, 165, 210, 100, "Game node", ["hostPort, no", "load balancer"], "accent"),
+        node(870, 165, 210, 100, "GameServer pod", ["one match,", "Agones"], "code"),
+        arrow([[300, 215], [350, 215]]),
+        arrow([[560, 215], [610, 215]]),
+        arrow([[820, 215], [870, 215]]),
+        group(60, 330, 525, 270, "Security"),
+        node(80, 365, 485, 64, "Dedicated node pool", ["public subnet, taints, nothing else runs there"]),
+        node(80, 445, 485, 64, "Default-deny, open one UDP range", ["security group and NetworkPolicy"]),
+        node(80, 525, 485, 64, "Restricted pods, short-lived tokens", ["no root, no secrets in the image, server decides"]),
+        group(615, 330, 525, 270, "Low ping"),
+        node(635, 365, 485, 64, "Region close to players", ["distance sets the floor on ping"]),
+        node(635, 445, 485, 64, "Static CPU Manager", ["Guaranteed pods, integer CPUs, no throttling"]),
+        node(635, 525, 485, 64, "Warm buffer of Ready servers", ["Fleet Autoscaler, no cold start at match time"]),
+      ].join("")],
+    alt: "Diagram of game servers on Kubernetes. Player path over UDP: the player's game client connects to an optional edge layer (AWS Shield and Global Accelerator), then to a game node using hostPort with no load balancer, then to a GameServer pod managed by Agones that hosts one match. Security controls: a dedicated node pool, default-deny networking that opens one UDP port range, and restricted pods with short-lived tokens where the server decides. Low-ping controls: a region close to players, the static CPU Manager with Guaranteed pods and integer CPUs, and a warm buffer of Ready servers from the Fleet Autoscaler.",
+    caption: "Security and latency are separate controls on the same UDP path from player to game server.",
+  },
   "gpt-6-3-astra-vs-gpt-6-2-astra": {
     cover: { label: "OpenAI", title: "GPT-6.3 Astra vs GPT-6.2 Astra: what changed and what to\u00a0test", accent: "Same price per token. Test the cost per task.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "GPT-6.2 Astra to GPT-6.3 Astra, as reported at launch", "Native audio and video, a Persistent mode, same API price",
