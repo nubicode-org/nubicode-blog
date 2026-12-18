@@ -159,6 +159,25 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "prevent-bad-actors-breaking-cloud-account-application": {
+    cover: { label: "Cloud security", title: "Is one leaked key all it takes to break your\u00a0cloud?", accent: "Common mistakes and how to stop them.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Cloud account takeover", "Assume a key leaks. Limit what it can do.",
+      [
+        group(60, 130, 1080, 160, "Common ways in"),
+        node(90, 165, 300, 100, "Leaked access key", ["code, CI logs, container images"]),
+        node(450, 165, 300, 100, "Phished or reused login", ["no MFA on admins or root"]),
+        node(810, 165, 300, 100, "Over-permitted automation", ["CI jobs, bots, AI agents"]),
+        group(60, 320, 1080, 170, "What limits the damage"),
+        node(80, 355, 245, 110, "Identity", ["roles not keys, MFA,", "least privilege"], "accent"),
+        node(342, 355, 245, 110, "Guardrails", ["org policies block", "the worst actions"], "accent"),
+        node(604, 355, 245, 110, "Detection", ["audit logs, alerts on", "root and new keys"], "accent"),
+        node(866, 355, 245, 110, "Recovery", ["backups the attacker", "cannot delete"], "accent"),
+        group(60, 520, 1080, 112, "Prove it"),
+        node(80, 560, 1040, 56, "Quarterly drill: revoke a leaked key, restore from backup, time both", [], "code"),
+      ].join("")],
+    alt: "Diagram of cloud account takeover. Common ways in: a leaked access key from code, CI logs or container images; a phished or reused login without MFA on admins or root; and over-permitted automation such as CI jobs, bots and AI agents. What limits the damage: identity with roles instead of keys, MFA and least privilege; guardrails with organization policies that block the worst actions; detection with audit logs and alerts on root use and new keys; and recovery with backups the attacker cannot delete. Prove it with a quarterly drill that revokes a leaked key, restores from backup and times both.",
+    caption: "Assume one credential will leak, then limit what it can do and how fast you notice.",
+  },
   "kubernetes-game-server-security-low-latency-rocket-league": {
     cover: { label: "Kubernetes \u00b7 Games", title: "Secure game servers on Kubernetes without adding\u00a0ping", accent: "Rocket League as the yardstick.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Game servers on Kubernetes", "Security and low ping are separate jobs on the same path",
