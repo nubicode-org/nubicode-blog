@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+// Every figure below is copied from the "Results" section of the linked post, which is where it is
+// sourced (proof-point IDs are in that post's frontmatter). Do not add a number here that the post lacks.
+const results = [
+  {
+    stat: "737 hosts",
+    head: "Inventoried across three clouds in about 20 minutes",
+    body: "A script, not a spreadsheet project: every host sorted into keep, rightsize, decommission or ask, with the savings priced before any commitment was bought.",
+    href: "/finops-audit-737-hosts",
+    post: "FinOps audit of 737 hosts",
+  },
+  {
+    stat: "0 downtime",
+    head: "Datacenter to AWS cutover for a ~40-instance .NET fleet",
+    body: "Golden AMIs, database replication and a weighted DNS cutover moved a recruitment platform from an Ireland datacenter to multi-account AWS. The rollback path went unused.",
+    href: "/zero-downtime-datacenter-to-aws-migration",
+    post: "Zero-downtime datacenter to AWS",
+  },
+  {
+    stat: "0 drift",
+    head: "Zero config drift incidents in nine months",
+    body: "GitOps with ArgoCD across multi-cloud Kubernetes: every cluster bootstrapped the same way, and a new cluster up in under an hour once the infrastructure exists.",
+    href: "/gitops-argocd-zero-drift",
+    post: "GitOps with ArgoCD",
+  },
+];
+const url = "https://blog.nubicode.com/results";
+const description = "Results from our published client work: 737 hosts audited, a zero-downtime AWS migration and nine months without config drift. Clients stay anonymous.";
+---
+<Base title="Results — NubiCode Blog" description={description} canonical={url}>
+  <header class="page-head">
+    <h1>Results</h1>
+    <p class="lede">Outcomes from client work we have written up in full. Each figure links to the post with the method, the configs and what we would do differently. Client names stay private.</p>
+  </header>
+  <div class="results-grid">
+    {results.map((r) => (
+      <article class="result glass">
+        <p class="result-stat">{r.stat}</p>
+        <h2>{r.head}</h2>
+        <p>{r.body}</p>
+        <a href={`/${r.href.replace(/^\//, "")}`}>Read: {r.post} →</a>
+      </article>
+    ))}
+  </div>
+  <div class="cta glass">
+    <p class="cta-text"><strong>Want results like these?</strong>Senior nearshore engineers, US hours, AWS Partner, Vanta Partner.</p>
+    <a class="btn btn-solid" href="https://www.nubicode.com/?utm_source=blog&utm_medium=results&utm_campaign=results#contact">Book a 30-minute architecture review</a>
+  </div>
+</Base>
+
+<style>
+  .page-head { margin: 2rem 0 2rem; }
+  .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; letter-spacing: -.02em; margin: 0 0 .75rem; }
+  .lede { color: var(--ink-2); font-size: 1.1rem; max-width: 40rem; margin: 0; }
+  .results-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .result { border-radius: 24px; padding: 1.75rem; display: flex; flex-direction: column; gap: .5rem; }
+  .result-stat { margin: 0; font-size: 2.6rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent); line-height: 1.1; }
+  .result h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .result p { color: var(--ink-2); margin: 0; }
+  .result a { margin-top: auto; padding-top: .75rem; font-weight: 600; }
+</style>

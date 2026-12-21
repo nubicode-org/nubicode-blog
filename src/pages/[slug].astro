@@ -14,7 +14,7 @@ const url = `https://blog.nubicode.com/${post.id}`;
 const fmt = (d) => formatDate(d);
 const minutes = readingMinutes(post.body);
 const share = {
-  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${url}?utm_source=linkedin&utm_medium=share&utm_campaign=${post.id}`)}`,
   x: `https://x.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.data.title)}`,
 };
 const image = post.data.image ? `https://blog.nubicode.com${post.data.image}` : undefined; // undefined → Base's blog share image
