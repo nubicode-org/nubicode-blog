@@ -20,7 +20,7 @@ Status: draft for owner review. Nothing here is live until the PR is merged.
 - `docs/linkedin-kit.md`: paste-ready posts for the proof-backed articles.
 
 ## Gaps still open (need owner input)
-1. **Proof.** The marketing proof-points file is not in this repo, so no new numbers were added. Send 2 or 3 more anonymized outcomes (hours saved, cost cut, time to deploy) with permission to publish.
+1. **Proof.** The marketing proof-points file is not in this repo, so no new numbers were added. Send 2 or 3 more anonymized outcomes (hours saved, cost cut, time to deploy) with permission to publish. Use the template in `docs/proof-intake.md`.
 2. **Page button.** Set it in LinkedIn: label "Book an architecture review", URL `https://blog.nubicode.com/results?utm_source=linkedin&utm_medium=page_button`.
 3. **People.** Name 2 to 4 engineers and the founders who will post from personal profiles.
 4. **Ideal customer.** One sentence: industry, size, role, problem.

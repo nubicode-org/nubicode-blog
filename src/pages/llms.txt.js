@@ -15,6 +15,7 @@ ${posts.map((p) => `- [${p.data.title}](https://blog.nubicode.com/${p.id}): ${p.
 
 ## Optional
 
+- [Results: outcomes from published client work](https://blog.nubicode.com/results)
 - [Full text of all posts](https://blog.nubicode.com/llms-full.txt)
 - [RSS](https://blog.nubicode.com/rss.xml)
 `;

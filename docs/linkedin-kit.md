@@ -68,7 +68,56 @@ Fewer than eight yes answers means you are relying on nobody making a mistake. S
 
 ---
 
-## 5. Engineer repost template (personal profile)
+## 5. Bedrock cost layers (Page, native text post)
+Link: `https://blog.nubicode.com/bedrock-prompt-caching-faq-chatbot-guardrails?utm_source=linkedin&utm_medium=social&utm_campaign=bedrock-prompt-caching-faq-chatbot-guardrails`
+
+A FAQ chatbot answers the same questions all day, so most of its token bill is repetition.
+
+Three layers take it out:
+1. Prompt caching for the long, static part of the prompt.
+2. A semantic cache that returns a stored answer to a repeat question without calling the model at all.
+3. A tight token budget on whatever still reaches the model.
+
+Guardrails sit in front of and behind all three, and only answers that pass get cached. Config snippets and the order we would build them in: {LINK}
+
+---
+
+## 6. Choosing an AI advisor (Page, text post)
+Link: `https://blog.nubicode.com/how-to-choose-the-right-ai-advisor?utm_source=linkedin&utm_medium=social&utm_campaign=how-to-choose-the-right-ai-advisor`
+
+Nine questions to ask any AI advisor before you sign, including us:
+
+- Do they choose models by testing on your data, or by brand?
+- Can they show a production architecture, not just a demo?
+- Is security and cost a design input or an afterthought?
+- Do you own the system when they leave?
+
+The full list, and how we would answer it: {LINK}
+
+---
+
+## 7. AI speed-up on a budget (Page, link post)
+Link: `https://blog.nubicode.com/ai-speed-up-business-processes-low-cost?utm_source=linkedin&utm_medium=social&utm_campaign=ai-speed-up-business-processes-low-cost`
+
+AI speeds up the repetitive middle of a process: reading, classifying, extracting, drafting. It also makes it easy to spend without noticing.
+
+Our checklist: pick high-volume work a person can check quickly, trim and cache before calling a model, send easy work to a small model, keep a person on the result, and log cost per task from day one. Public case studies and a worked cost example inside: {LINK}
+
+---
+
+## 8. Game servers on Kubernetes (Page, carousel caption)
+Link: `https://blog.nubicode.com/kubernetes-game-server-security-low-latency-rocket-league?utm_source=linkedin&utm_medium=social&utm_campaign=kubernetes-game-server-security-low-latency-rocket-league`
+
+A competitive game server is internet-facing, UDP and latency-sensitive. Security and ping are separate jobs.
+
+Security: a dedicated node pool, one open UDP range, restricted pods, and a server that decides the outcome.
+Ping: servers near players, hostPort instead of a load balancer, exclusive CPUs, and a warm buffer of ready servers.
+
+Rocket League is the example, using publicly reported figures only. {LINK}
+
+---
+
+## 9. Engineer repost template (personal profile)
 > We published how we {did X}. The part I found most useful: {one specific detail from the post}. Full write-up: {LINK}
 
 Rule: one concrete detail, one link, no hashtags beyond two.
