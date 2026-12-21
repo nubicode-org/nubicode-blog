@@ -40,3 +40,7 @@ The standard is [`DESIGN.md`](./DESIGN.md), which mirrors `nubicode-webpage/inde
 ## Working on the blog with Claude
 
 The project skill [`.claude/skills/nubicode-blog`](./.claude/skills/nubicode-blog/SKILL.md) covers writing posts, images, SEO/RSS and shipping; [`nubicode-design`](./.claude/skills/nubicode-design/SKILL.md) covers the visual standard. Claude Code loads both automatically in this repo.
+
+## Marketing
+
+LinkedIn calendar, post copy, cards, carousels and their render scripts live in the private `nubicode-marketing` repo, not here. This repo keeps only the blog and its own images.
