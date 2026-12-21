@@ -4,12 +4,19 @@ description: "Why customers, operations and money belong in one system, where AI
 pubDate: 2026-12-21
 tags: [ai-agents, mcp, ai-infrastructure, small-business, llm]
 proof: [PP-08, PP-12, PP-15, PP-17]
+image: /images/arp-erp-crm-built-with-ai/cover.png
+imageAlt: "ARP, ERP and CRM with AI: how NubiCode builds them as one system — AI drafts. People approve the money."
 tldr: "Most growing businesses run customers, operations and money in three separate tools and copy data between them by hand. NubiCode builds CRM, ERP and ARP (accounts receivable and payable) as one custom system on one data model, with AI reading documents, drafting replies and matching payments, and a person approving anything that moves money or commits the business. The AI reaches the data only through narrow tools behind a gateway, and every call is logged."
 ---
 
 Most growing businesses run three systems that should be one. Customers and deals live in a CRM. Orders, stock and purchasing live in an ERP, or in a spreadsheet that does the job of one. Money in and out, the invoices you send and the bills you pay, lives in a third place, which we call ARP: accounts receivable and payable. Every day someone copies a customer from the first into the second and an order from the second into the third, and every copy is a chance to get a number wrong.
 
 NubiCode is a nearshore cloud-native and AI infrastructure engineering company, and we also build custom software. This post is how we build CRM, ERP and ARP as one system with AI throughout: AI does the reading, sorting and drafting inside the system, and AI helps our engineers write it. A person still approves every step that moves money or makes a promise to a customer. If you are still deciding where AI belongs in your business at all, start with [where AI helps a small business, and where to skip it](/where-to-use-ai-small-business).
+
+<figure class="diagram">
+  <img src="/images/arp-erp-crm-built-with-ai/diagram.png" alt="Diagram of ARP, ERP and CRM built as one system with AI. Three views, CRM for customers, deals and follow-ups, ERP for orders, stock and purchasing, and ARP for invoices, payments and bills, all read and write one database of customers, orders, invoices and payments, typed in once. Below, the AI workflow: an AI agent reads documents, drafts and matches, and calls tools through an MCP gateway that checks and logs each tool call. Read tools return data from the database. Write tools only create a pending action, a proposal where nothing has moved yet. A signed-in person approves it, the approval is recorded, and only then is the change written to the database. AI drafts and proposes; a person approves anything that moves money." width="1200" height="720" loading="lazy" decoding="async" />
+  <figcaption>Three views on one database. The AI reads through narrow tools, and its changes wait for a person to approve them.</figcaption>
+</figure>
 
 ## One data model, three views
 
