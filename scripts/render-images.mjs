@@ -159,6 +159,33 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "arp-erp-crm-built-with-ai": {
+    cover: { label: "Business systems \u00b7 AI", title: "ARP, ERP and CRM with AI: how NubiCode builds them as one\u00a0system", accent: "AI drafts. People approve the money.", chips: ["CRM: customers and deals", "ERP: orders and stock", "ARP: money in and out"], sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "ARP, ERP and CRM with AI", "One database, three views, and a person on every money move",
+      [
+        group(60, 130, 1080, 230, "Your business system"),
+        node(80, 165, 320, 80, "CRM", ["customers, deals, follow-ups"]),
+        node(440, 165, 320, 80, "ERP", ["orders, stock, purchasing"]),
+        node(800, 165, 320, 80, "ARP", ["invoices, payments, bills"]),
+        arrow([[240, 245], [240, 280]]),
+        arrow([[600, 245], [600, 280]]),
+        arrow([[960, 245], [960, 280]]),
+        node(80, 280, 1040, 60, "One database", ["customers \u00b7 orders \u00b7 invoices \u00b7 payments, typed in once"], "accent"),
+        group(60, 385, 1080, 130, "AI in the workflow"),
+        node(80, 415, 230, 80, "AI agent", ["reads documents,", "drafts, matches"], "code"),
+        node(350, 415, 230, 80, "MCP gateway", ["checks each tool call,", "logs it"]),
+        node(620, 415, 230, 80, "Pending action", ["a proposal,", "nothing moved yet"], "muted"),
+        node(890, 415, 230, 80, "Person approves", ["signed in, recorded"], "accent"),
+        arrow([[310, 455], [350, 455]]),
+        arrow([[580, 455], [620, 455]]),
+        arrow([[850, 455], [890, 455]]),
+        arrow([[465, 415], [465, 340]], { label: "read tools", dashed: true }),
+        arrow([[1005, 415], [1005, 340]], { label: "approved write" }),
+        node(80, 545, 1040, 56, "AI drafts and proposes. A person approves anything that moves money.", [], "code"),
+      ].join("")],
+    alt: "Diagram of ARP, ERP and CRM built as one system with AI. Three views, CRM for customers, deals and follow-ups, ERP for orders, stock and purchasing, and ARP for invoices, payments and bills, all read and write one database of customers, orders, invoices and payments, typed in once. Below, the AI workflow: an AI agent reads documents, drafts and matches, and calls tools through an MCP gateway that checks and logs each tool call. Read tools return data from the database. Write tools only create a pending action, a proposal where nothing has moved yet. A signed-in person approves it, the approval is recorded, and only then is the change written to the database. AI drafts and proposes; a person approves anything that moves money.",
+    caption: "Three views on one database. The AI reads through narrow tools, and its changes wait for a person to approve them.",
+  },
   "prevent-bad-actors-breaking-cloud-account-application": {
     cover: { label: "Cloud security", title: "Is one leaked key all it takes to break your\u00a0cloud?", accent: "Common mistakes and how to stop them.", sub: "blog.nubicode.com" },
     diagram: [1200, 720, "Cloud account takeover", "Assume a key leaks. Limit what it can do.",
