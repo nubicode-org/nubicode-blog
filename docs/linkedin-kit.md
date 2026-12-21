@@ -4,6 +4,11 @@ Draft copy for review. Every figure is taken from the linked post's Results sect
 
 ---
 
+## Carousels (LinkedIn document posts)
+Ready-made swipe carousels are in `docs/linkedin-carousels/<slug>/`: `carousel.pdf` (upload this as a LinkedIn document post) and one PNG per slide (1080x1350). Available for: `finops-audit-737-hosts`, `zero-downtime-datacenter-to-aws-migration`, `gitops-argocd-zero-drift`, `prevent-bad-actors-breaking-cloud-account-application`. Use the matching post's caption above. Regenerate with `node scripts/render-carousels.mjs [slug]` (needs Google Chrome). To add one, add an entry to `scripts/render-carousels.mjs`; every slide must state only what the post states.
+
+---
+
 ## 1. FinOps audit (Page, native text post)
 Link: `https://blog.nubicode.com/finops-audit-737-hosts?utm_source=linkedin&utm_medium=social&utm_campaign=finops-audit-737-hosts`
 
