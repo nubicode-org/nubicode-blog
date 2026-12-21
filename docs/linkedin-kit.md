@@ -1,5 +1,7 @@
 # LinkedIn post kit
 
+The dated schedule and the minimal, business-first arts are in `docs/linkedin-calendar.md`. This kit holds the more technical posts.
+
 Draft copy for review. Every claim is taken from the linked post. Replace `{LINK}` with the tagged link shown under each post. Post as the Page, then have an engineer repost with a one-line personal take.
 
 ---

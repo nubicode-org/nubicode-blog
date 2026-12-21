@@ -38,15 +38,15 @@ Status: draft for owner review. Nothing here is live until the PR is merged.
 The last row matters most.
 
 ## Cadence
-- Page: 3 posts a week: one native text post, one carousel from a post diagram, one link post.
-- People: 2 engineers and the founders post twice a week and comment on each other's posts within the first hour.
+- Page: **4 posts a week** (Monday to Thursday), mostly AI, security and DevSecOps, told as cost, risk, loss, gain or win. Dates, copy and arts: `docs/linkedin-calendar.md`.
+- People: 2 engineers and the founders post twice a week (Tuesday and Thursday) and comment on each other's posts within the first hour.
 - Replies: answer every comment within a few hours.
 
 ## Weekly loop (30 minutes, Monday)
 1. Export last week's post and visitor analytics.
 2. Check visitors and button clicks against the ideal customer; reach out to the matches by name.
 3. Keep the two best formats, drop the weakest.
-4. Pick this week's three posts from `docs/linkedin-kit.md`.
+4. Schedule this week's four posts from `docs/linkedin-calendar.md`. `docs/linkedin-kit.md` has spare, more technical posts.
 
 ## 90-day phases
 - **Weeks 1-2:** baseline, Page button, banner and tagline, the owner inputs above.

@@ -64,6 +64,86 @@ const carousels = {
       { kind: "cta", title: "Fixes, snippets and sources", sub: "blog.nubicode.com/prevent-bad-actors-breaking-cloud-account-application" },
     ],
   },
+  // Business carousels: one idea per slide, no code. `big` slides are one number, one sentence, one source.
+  "five-questions": {
+    label: "Risk",
+    slides: [
+      { kind: "cover", title: "Could one stolen password stop your business?", sub: "Five questions for your next leadership meeting" },
+      { head: "1. Does every admin need more than a password?" },
+      { head: "2. Would you know in minutes if someone took over the main account?" },
+      { head: "3. Does every AI agent have its own limited login?" },
+      { head: "4. Are your backups safe from deletion?" },
+      { head: "5. Did you practice a recovery this quarter?" },
+      { kind: "cta", title: "Any “no” is where to start", sub: "blog.nubicode.com/prevent-bad-actors-breaking-cloud-account-application" },
+    ],
+  },
+  "ai-return": {
+    label: "Cost",
+    slides: [
+      { kind: "cover", title: "Is your AI paying for itself?", sub: "Four questions before you spend more" },
+      { big: "1 in 4", line: "small businesses using AI see no return yet.", source: "Bluevine, 942 US small business owners, 2026" },
+      { head: "Ask first", list: ["Does it happen often?", "Is it too hard for a simple rule?", "Is the result quick to check?", "Is a mistake cheap to fix?"] },
+      { head: "Do the math", list: ["Time saved", "minus time spent checking", "minus the price of the tool"] },
+      { head: "Cut before you buy", body: "Unused seats and duplicate tools are the easiest savings." },
+      { kind: "cta", title: "Four yes answers? Start there.", sub: "blog.nubicode.com/where-to-use-ai-small-business" },
+    ],
+  },
+  "breach-cost": {
+    label: "Loss",
+    slides: [
+      { kind: "cover", title: "What does one breach cost?", sub: "And what lowers the bill" },
+      { big: "$4.99M", line: "Global average.", source: "IBM Cost of a Data Breach Report 2026" },
+      { big: "$11.5M", line: "US average.", source: "IBM Cost of a Data Breach Report 2026" },
+      { big: "$1.93M", line: "less per breach with extensive use of security AI.", source: "IBM Cost of a Data Breach Report 2026" },
+      { head: "Start with the cheap fixes", list: ["Strong login for every admin", "No permanent keys", "An alert when the top account signs in", "Backups nobody can delete"] },
+      { kind: "cta", title: "Nine mistakes, and how to prevent each", sub: "blog.nubicode.com/prevent-bad-actors-breaking-cloud-account-application" },
+    ],
+  },
+  "ai-at-work": {
+    label: "Risk",
+    slides: [
+      { kind: "cover", title: "Can I paste this into AI?", sub: "Four answers for your whole team" },
+      { head: "Yes", body: "Docs, tickets and meeting notes. In the company AI tool." },
+      { head: "Company tools only", body: "Source code." },
+      { head: "Ask compliance first", body: "Customer, health and card data." },
+      { head: "Never", body: "Passwords and keys." },
+      { kind: "cta", title: "The one-page policy", sub: "blog.nubicode.com/work-computer-ai-best-practices" },
+    ],
+  },
+  "ai-agent-keys": {
+    label: "Risk",
+    slides: [
+      { kind: "cover", title: "Would you give a new hire every key?", sub: "Then don’t give them to an AI agent" },
+      { head: "What is at stake", list: ["Customer data", "Production systems", "An unlimited bill"] },
+      { big: "92%", line: "of companies with an AI breach lacked proper AI access controls.", source: "IBM Cost of a Data Breach Report 2026" },
+      { head: "Treat it like a new hire", list: ["Its own login", "Look first, change later", "A spending limit", "A record of everything it does"] },
+      { head: "Keep a person in charge", body: "Someone approves anything that reaches a customer or moves money." },
+      { kind: "cta", title: "Let it work. Keep the keys.", sub: "blog.nubicode.com/mcp-gateway-kubernetes" },
+    ],
+  },
+  "cloud-savings": {
+    label: "Cost",
+    slides: [
+      { kind: "cover", title: "Where does cloud money hide?", sub: "What 737 hosts taught us" },
+      { big: "29%", line: "of cloud spend is wasted, by companies’ own estimate.", source: "Flexera State of the Cloud 2026" },
+      { head: "Savings, biggest first", list: ["1. Things nobody uses", "2. Machines too big for the job", "3. Forgotten leftovers", "4. Discounts"] },
+      { head: "Discounts come last", body: "Don’t sign a long commitment for something you should turn off." },
+      { head: "Check every month", body: "Savings fade when nobody looks." },
+      { kind: "cta", title: "How we ran the audit", sub: "blog.nubicode.com/finops-audit-737-hosts" },
+    ],
+  },
+  "zero-downtime-move": {
+    label: "Win",
+    slides: [
+      { kind: "cover", title: "We moved ~40 servers. Support never noticed.", sub: "Three decisions that kept the business open" },
+      { big: "$15,000", line: "a minute: what downtime costs the largest companies.", source: "Splunk, The Hidden Costs of Downtime 2026, Global 2000 companies" },
+      { head: "1. Run both", body: "Old and new side by side for two weeks." },
+      { head: "2. Move a little first", body: "A small share of real traffic, then everyone." },
+      { head: "3. Keep the way back", body: "The old site stood ready for 48 hours. We never needed it." },
+      { big: "0", line: "minutes of downtime.", source: "NubiCode migration, about 40 servers" },
+      { kind: "cta", title: "The full story", sub: "blog.nubicode.com/zero-downtime-datacenter-to-aws-migration" },
+    ],
+  },
 };
 
 const css = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=block" rel="stylesheet">
@@ -75,27 +155,34 @@ html,body{background:${T.bg};font-family:Inter,-apple-system,BlinkMacSystemFont,
  background:radial-gradient(800px 700px at 0% 0%,rgba(71,104,242,.20),transparent 62%),radial-gradient(800px 700px at 100% 100%,rgba(107,142,255,.20),transparent 60%),${T.bg}}
 .panel{position:absolute;inset:48px;border-radius:32px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.7);padding:72px 72px 56px;display:flex;flex-direction:column}
 .label{align-self:flex-start;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${T.accent};background:${T.light};border-radius:50px;padding:10px 24px}
-h1{margin-top:56px;font-size:92px;line-height:1.06;font-weight:900;letter-spacing:-.03em}
-h2{margin-top:56px;font-size:72px;line-height:1.08;font-weight:900;letter-spacing:-.025em}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
+h1,h2,.line,.sub{text-wrap:balance}
+h1{font-size:112px;line-height:1.06;font-weight:900;letter-spacing:-.03em}
+h2{font-size:88px;line-height:1.08;font-weight:900;letter-spacing:-.025em}
 .stat{margin-top:36px;font-size:120px;font-weight:900;letter-spacing:-.03em;color:${T.accent};line-height:1}
-.sub{margin-top:36px;font-size:38px;line-height:1.35;font-weight:600;color:${T.accent}}
-.body{margin-top:40px;font-size:40px;line-height:1.4;color:${T.ink2}}
-ul{margin-top:44px;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}
-li{font-size:34px;font-weight:700;line-height:1.25;background:rgba(255,255,255,.8);border:1px solid ${T.line};border-radius:22px;padding:20px 28px}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.sub{margin-top:44px;font-size:46px;line-height:1.35;font-weight:600;color:${T.accent}}
+.body{margin-top:44px;font-size:48px;line-height:1.4;color:${T.ink2}}
+ul{margin-top:44px;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+li{font-size:36px;font-weight:700;line-height:1.25;background:rgba(255,255,255,.8);border:1px solid ${T.line};border-radius:22px;padding:20px 28px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end}
 .foot img{height:56px}.foot span{font-size:26px;font-weight:700;color:${T.ink3}}
 .cta-url{margin-top:44px;font-size:32px;font-weight:800;color:${T.accent};word-break:normal;overflow-wrap:break-word}
 .pill{margin-top:48px;align-self:flex-start;background:linear-gradient(135deg,${T.accent},${T.accent2});color:#fff;font-size:34px;font-weight:800;border-radius:60px;padding:26px 48px}
+.big{font-size:210px;font-weight:900;letter-spacing:-.045em;line-height:1;color:${T.accent};white-space:nowrap}
+.line{margin-top:36px;font-size:62px;font-weight:800;letter-spacing:-.02em;line-height:1.18}
+.src{margin-top:40px;font-size:26px;line-height:1.4;color:${T.ink2}}
 </style>`;
 
 function slideHtml(c, s, i, n) {
   const num = `<span>${i + 1} / ${n}</span>`;
   const foot = `<div class="foot"><img src="${LOGO}" alt="">${num}</div>`;
+  if (s.big)
+    return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><div class="mid"><div class="big">${esc(s.big)}</div><div class="line">${esc(s.line)}</div><div class="src">${esc(s.source.startsWith("NubiCode") ? s.source : `Source: ${s.source}`)}</div></div>${foot}</div></div>`;
   if (s.kind === "cover")
-    return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><h1>${esc(s.title)}</h1><div class="sub">${esc(s.sub)}</div><div class="foot"><img src="${LOGO}" alt=""><span>Swipe →</span></div></div></div>`;
+    return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><div class="mid"><h1>${esc(s.title)}</h1><div class="sub">${esc(s.sub)}</div></div><div class="foot"><img src="${LOGO}" alt=""><span>Swipe →</span></div></div></div>`;
   if (s.kind === "cta")
-    return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><h2>${esc(s.title)}</h2><div class="cta-url">${esc(s.sub)}</div><div class="pill">Book an architecture review</div>${foot}</div></div>`;
-  return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><h2>${esc(s.head)}</h2>${s.stat ? `<div class="stat">${esc(s.stat)}</div>` : ""}${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${s.body ? `<p class="body">${esc(s.body)}</p>` : ""}${foot}</div></div>`;
+    return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><div class="mid"><h2>${esc(s.title)}</h2><div class="cta-url">${esc(s.sub)}</div><div class="pill">Book an architecture review</div></div>${foot}</div></div>`;
+  return `<div class="slide"><div class="panel"><div class="label">${esc(c.label)}</div><div class="mid"><h2>${esc(s.head)}</h2>${s.stat ? `<div class="stat">${esc(s.stat)}</div>` : ""}${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${s.body ? `<p class="body">${esc(s.body)}</p>` : ""}</div>${foot}</div></div>`;
 }
 
 const run = (args) => execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--no-sandbox", "--virtual-time-budget=8000", ...args], { stdio: "ignore" });
