@@ -6,12 +6,12 @@ tags: [security, aws, ai-infrastructure, ai-agents]
 proof: []
 image: /images/prevent-bad-actors-breaking-cloud-account-application/cover.png
 imageAlt: "Is one leaked key all it takes to break your cloud? — Common mistakes and how to stop them."
-tldr: "About one in five organizations (21%) reported a breach involving their own AI models or applications in IBM's 2026 report, and surveys that count any AI-related incident put the figure far higher. Most cloud account takeovers still start with an identity problem: a leaked key, a login without MFA, or automation with too much access. Assume one credential will leak. Replace long-lived keys with roles, block the worst actions at the organization level, alert on root use and new keys, keep backups an attacker cannot delete, and rehearse the response every quarter."
+tldr: "About one in five organizations (21%) reported a breach involving their own AI models or applications in IBM's 2026 report, and surveys that count any AI-related incident put the figure far higher. Many cloud account takeovers start with an identity problem: a leaked key, a login without MFA, or automation with too much access. Assume one credential will leak. Replace long-lived keys with roles, block the worst actions at the organization level, alert on root use and new keys, keep backups an attacker cannot delete, and rehearse the response every quarter."
 ---
 
 Are you applying the best practices in your own company, or only recommending them to others? Cloud breaches rarely start with something exotic. They start with a key in a repository, an admin account without MFA, or a CI job that can do far more than it needs to. And in 2026 there is a new entry on the list: AI tools and agents that hold credentials and act on them.
 
-NubiCode is a nearshore cloud-native and AI infrastructure engineering company, and these are the controls we check first when we review a cloud account. This post sets out how many organizations were affected by AI-related incidents this year, with sources, then covers the common mistakes and how to prevent each one. We have not run a survey of our own, so every percentage below belongs to the source linked next to it.
+NubiCode is a nearshore cloud-native and AI infrastructure engineering company, and these are the controls we would check first in a cloud account. This post sets out how many organizations were affected by AI-related incidents this year, with sources, then covers the common mistakes and how to prevent each one. We have not run a survey of our own, so every percentage below belongs to the source linked next to it.
 
 <figure class="diagram">
   <img src="/images/prevent-bad-actors-breaking-cloud-account-application/diagram.png" alt="Diagram of cloud account takeover. Common ways in: a leaked access key from code, CI logs or container images; a phished or reused login without MFA on admins or root; and over-permitted automation such as CI jobs, bots and AI agents. What limits the damage: identity with roles instead of keys, MFA and least privilege; guardrails with organization policies that block the worst actions; detection with audit logs and alerts on root use and new keys; and recovery with backups the attacker cannot delete. Prove it with a quarterly drill that revokes a leaked key, restores from backup and times both." width="1200" height="720" loading="lazy" decoding="async" />
@@ -31,15 +31,15 @@ NubiCode is a nearshore cloud-native and AI infrastructure engineering company, 
 
 The number we would quote is the first one: **about 21%, roughly one in five organizations, reported a breach involving their own AI models or applications**, per IBM's 2026 report. It is the narrowest definition and the most conservative. The broader surveys are vendor-run and count more kinds of incident, so treat them as a sign of direction, not a rate you can compare year to year. We read IBM's figures through coverage of the report, so check the report itself before you cite them.
 
-The same coverage reports that across all organizations surveyed, only about 40% used access controls on AI models and data. That matches what we see: the AI tool gets credentials, and nobody applies to it the controls the rest of the account already has.
+The same coverage reports that across all organizations surveyed, only about 40% used access controls on AI models and data. An AI tool that holds credentials needs the same controls as the rest of the account.
 
-The cloud side is older and better measured. Google's [Cloud Threat Horizons Report for H1 2026](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026) reports that stolen human and non-human identities were the initial access in 21% of the cases it examined, and sources disagree on how large misconfiguration's share is, so read the report before quoting a number. The consistent finding across them is that identity weaknesses, not exotic exploits, are how most intruders get in.
+The cloud side is older and better measured. Google's [Cloud Threat Horizons Report for H1 2026](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026) reports that stolen human and non-human identities were the initial access in 21% of the cases it examined, and sources disagree on how large misconfiguration's share is, so read the report before quoting a number. Identity is a leading way in, and it is the one you can fix with configuration alone.
 
 ## The common mistakes, and how to prevent each one
 
 ### 1. Long-lived access keys in code, CI and images
 
-A static key works from anywhere until someone revokes it. A [Cloud Security Alliance briefing](https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-11-27/) describes a university experiment in which decoy AWS keys planted in public container images were used within a median of 51 seconds. That is a single experiment, but it matches what every team that has leaked a key tells us: automated scanners find it before you do.
+A static key works from anywhere until someone revokes it. A [Cloud Security Alliance briefing](https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-11-27/) describes a university experiment in which decoy AWS keys planted in public container images were used within a median of 51 seconds. That is a single experiment, but the lesson is safe to plan around: assume an automated scanner finds a leaked key before you do.
 
 **Prevent it:** use roles and short-lived credentials. For GitHub Actions, trust the workflow through OIDC and let it assume a role, so there is no key to leak:
 
@@ -65,7 +65,7 @@ The root user can do anything and cannot be limited by IAM policies. Give it a h
 
 ### 3. Admin permissions for everything
 
-When a CI role, a script or an AI agent holds `AdministratorAccess`, the compromise of any one of them is a compromise of the account. This is the most common finding in the reviews we run.
+When a CI role, a script or an AI agent holds `AdministratorAccess`, the compromise of any one of them is a compromise of the account.
 
 **Prevent it:** start each role from the actions it needs, use an access analyzer to find permissions that were granted and never used, and set permission boundaries for roles that teams create themselves. Separate production into its own account so a stolen development credential cannot reach it.
 
@@ -141,7 +141,7 @@ Answer yes or no for your own company:
 
 1. Does every human admin and the root user use MFA, ideally a hardware key or passkey?
 2. Are there zero long-lived access keys in CI?
-3. Does any role or agent still hold full administrator access?
+3. Is every role and agent free of full administrator access?
 4. Do organization-level policies protect logging and block root use?
 5. Is public access to storage blocked for the whole account?
 6. Would you be alerted within minutes if the root user signed in?

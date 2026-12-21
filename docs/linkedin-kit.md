@@ -1,6 +1,6 @@
 # LinkedIn post kit
 
-Draft copy for review. Every figure is taken from the linked post's Results section. Replace `{LINK}` with the tagged link shown under each post. Post as the Page, then have an engineer repost with a one-line personal take.
+Draft copy for review. Every claim is taken from the linked post. Replace `{LINK}` with the tagged link shown under each post. Post as the Page, then have an engineer repost with a one-line personal take.
 
 ---
 
@@ -60,7 +60,7 @@ Are you applying best practices in your own company?
 Ten yes-or-no questions for your cloud account:
 1. MFA on root and every admin?
 2. Zero long-lived access keys in CI?
-3. Any role or agent still holding full admin?
+3. No role or agent holding full admin?
 4. Organization policies that protect logging and block root use?
 5. Public access to storage blocked account-wide?
 6. An alert within minutes if root signs in?
@@ -122,7 +122,145 @@ Rocket League is the example, using publicly reported figures only. {LINK}
 
 ---
 
-## 9. Engineer repost template (personal profile)
+## 9. LiteLLM gateway (Page, native text post)
+Link: `https://blog.nubicode.com/litellm-ai-gateway-guardrails-cost-control?utm_source=linkedin&utm_medium=social&utm_campaign=litellm-ai-gateway-guardrails-cost-control`
+
+Once more than one application calls an LLM, put a gateway in front of every model.
+
+What it gives you:
+- A virtual key per app, and a budget and rate limit per team.
+- PII and secret guardrails before a prompt leaves your network.
+- One model name routed across the Claude API, Bedrock and self-hosted inference, with fallbacks.
+
+Then run it like any other platform service. Setup here: {LINK}
+
+---
+
+## 10. MCP gateway (Page, link post)
+Link: `https://blog.nubicode.com/mcp-gateway-kubernetes?utm_source=linkedin&utm_medium=social&utm_campaign=mcp-gateway-kubernetes`
+
+Don't let AI agents connect straight to every MCP server.
+
+Put one gateway in front. It aggregates the tool catalog, holds the downstream credentials, authorizes every tool call and writes one audit line per call.
+
+The Kubernetes setup, including the NetworkPolicy that stops anything going around it: {LINK}
+
+---
+
+## 11. Sandboxing AI agents (Page, native text post)
+Link: `https://blog.nubicode.com/sandboxing-ai-agents-kubernetes?utm_source=linkedin&utm_medium=social&utm_campaign=sandboxing-ai-agents-kubernetes`
+
+An AI agent that runs code is running code nobody reviewed.
+
+A plain Pod is not enough. It shares the node's kernel, mounts a service account token and can reach the cloud metadata server.
+
+What to do instead: one session per sandbox, gVisor underneath, egress denied by default, and credentials kept in the gateway rather than the sandbox. {LINK}
+
+---
+
+## 12. Read-only AI SRE agents (Page, native text post)
+Link: `https://blog.nubicode.com/ai-sre-agents-read-only-kubernetes?utm_source=linkedin&utm_medium=social&utm_campaign=ai-sre-agents-read-only-kubernetes`
+
+Give an AI SRE agent a shell and kubectl, and it can create pods, exec into containers and read Secrets while it investigates.
+
+The safer version: a read-only MCP server bound to the built-in view ClusterRole, reached only through a gateway, with every call audited. Every fix becomes a pull request that ArgoCD applies. {LINK}
+
+---
+
+## 13. Agent orchestration tools (Page, link post)
+Link: `https://blog.nubicode.com/ai-agent-orchestration-tools-how-to-choose?utm_source=linkedin&utm_medium=social&utm_campaign=ai-agent-orchestration-tools-how-to-choose`
+
+Choosing an AI agent framework? Pick the platform first and the framework second.
+
+Five questions decide it: where must it run, who maintains it, how long does a run last, how visible must the control flow be, and how many model vendors do you need?
+
+Our mapping of answers to tools: {LINK}
+
+---
+
+## 14. Claude agents (Page, link post)
+Link: `https://blog.nubicode.com/ai-agents-claude-cowork-orchestration?utm_source=linkedin&utm_medium=social&utm_campaign=ai-agents-claude-cowork-orchestration`
+
+Chat, Cowork, Claude Code or the Agent SDK?
+
+- Chat for answers.
+- Cowork to hand off multi-step work on your files.
+- Claude Code for software work.
+- The Agent SDK when agents run inside your own systems.
+
+What an orchestrator needs before production: {LINK}
+
+---
+
+## 15. LightLLM inference (Page, link post)
+Link: `https://blog.nubicode.com/lightllm-inference-kubernetes?utm_source=linkedin&utm_medium=social&utm_campaign=lightllm-inference-kubernetes`
+
+Self-hosting an LLM on Kubernetes? Scale on queue depth, not CPU.
+
+The post covers an OpenAI-compatible API behind one Deployment, a tainted GPU node pool, KEDA for scaling, and an initContainer that pulls the weights. {LINK}
+
+---
+
+## 16. Immutable image tags (Page, native text post)
+Link: `https://blog.nubicode.com/immutable-image-tags-git-sha?utm_source=linkedin&utm_medium=social&utm_campaign=immutable-image-tags-git-sha`
+
+What is running in production right now? If the answer is ":latest", nobody knows.
+
+1. Tag every image with the Git SHA that built it.
+2. Turn on tag immutability in the registry.
+3. Build once, and promote the same image through every environment.
+4. Roll back by reverting a commit.
+
+{LINK}
+
+---
+
+## 17. OpenTelemetry, two clouds (Page, link post)
+Link: `https://blog.nubicode.com/opentelemetry-collector-azure-monitor-google-cloud?utm_source=linkedin&utm_medium=social&utm_campaign=opentelemetry-collector-azure-monitor-google-cloud`
+
+One OpenTelemetry pipeline, two clouds.
+
+Instrument once with OTLP, then fan out to Azure Monitor and Google Cloud. Give each exporter its own queue, so one slow backend can't stall the other. Full Collector config: {LINK}
+
+---
+
+## 18. ARP, ERP and CRM (Page, link post)
+Link: `https://blog.nubicode.com/arp-erp-crm-built-with-ai?utm_source=linkedin&utm_medium=social&utm_campaign=arp-erp-crm-built-with-ai`
+
+Customers in one tool, operations in another, money in a third, and someone copying data between them by hand.
+
+We build all three on one data model. AI reads documents, drafts replies and matches payments. A person approves anything that moves money. {LINK}
+
+---
+
+## 19. AI for small business (Page, native text post)
+Link: `https://blog.nubicode.com/where-to-use-ai-small-business?utm_source=linkedin&utm_medium=social&utm_campaign=where-to-use-ai-small-business`
+
+Before you pay for another AI tool, ask four questions about the task:
+
+1. Does it happen often?
+2. Is it beyond what a simple rule or lookup can do?
+3. Can a person check the result quickly?
+4. Is a wrong answer cheap to fix?
+
+Four yes answers: try AI. Otherwise, skip it. {LINK}
+
+---
+
+## 20. AI at work (Page, native text post)
+Link: `https://blog.nubicode.com/work-computer-ai-best-practices?utm_source=linkedin&utm_medium=social&utm_campaign=work-computer-ai-best-practices`
+
+Three ways AI goes wrong at work, and none of them is a model failure:
+
+- A confidential file pasted into a personal chatbot.
+- A key in a prompt.
+- A coding agent running with every permission on the laptop.
+
+Eight practices that make up a short baseline: {LINK}
+
+---
+
+## 21. Engineer repost template (personal profile)
 > We published how we {did X}. The part I found most useful: {one specific detail from the post}. Full write-up: {LINK}
 
 Rule: one concrete detail, one link, no hashtags beyond two.
