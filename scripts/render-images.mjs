@@ -159,6 +159,33 @@ function storyPage({ label, title, accent }, [W, H, , , body]) {
 
 // ---------- per-post content ----------
 const posts = {
+  "holiday-observability-easier-troubleshooting": {
+    cover: { label: "Observability", title: "Holiday observability: a setup that makes troubleshooting\u00a0easier", accent: "From the page to the cause, without calling anyone.", sub: "blog.nubicode.com" },
+    diagram: [1200, 720, "Holiday observability", "One person, five questions, from the page to the fix",
+      [
+        group(60, 130, 1080, 130, "Before people leave"),
+        node(80, 165, 245, 78, "Test the page", ["on a real phone"]),
+        node(342, 165, 245, 78, "Check what expires", ["certificates, disks, quotas"]),
+        node(604, 165, 245, 78, "Freeze releases", ["with a way to ship a fix"]),
+        node(866, 165, 245, 78, "Write the runbook", ["five lines and two names"]),
+        group(60, 285, 1080, 215, "When something breaks"),
+        node(80, 325, 180, 90, "Page", ["what do", "customers feel?"], "code"),
+        node(297, 325, 180, 90, "Dashboard", ["what changed", "just before?"]),
+        node(514, 325, 180, 90, "Trace", ["which request", "fails, and where?"]),
+        node(731, 325, 180, 90, "Logs and events", ["why does", "it fail?"]),
+        node(948, 325, 172, 90, "Runbook", ["roll back, or", "whom to call"], "accent"),
+        arrow([[260, 370], [297, 370]]),
+        arrow([[477, 370], [514, 370]]),
+        arrow([[694, 370], [731, 370]]),
+        arrow([[911, 370], [948, 370]]),
+        node(80, 435, 1040, 48, "Same labels everywhere: service, environment, version, trace ID", [], "accent"),
+        group(60, 525, 1080, 120, "Watching from outside the cluster"),
+        node(80, 558, 505, 70, "External probe", ["login, checkout and API, from another provider or region"]),
+        node(615, 558, 505, 70, "Heartbeat alert", ["always firing; when it stops, someone is paged"]),
+      ].join("")],
+    alt: "Diagram of a holiday troubleshooting path. Before people leave: test the page on a real phone, check certificates, disks and quotas, freeze releases with a manual way to ship a fix, and write short runbooks. When something breaks, one person follows five steps: the page says what customers feel, the dashboard shows what changed, a trace shows which request fails, logs and events show why, and the runbook says how to roll back or whom to call. Every signal shares the same labels: service, environment, version and trace ID. Watching from outside the cluster: an external probe checks login, checkout and the API from another provider or region, and an always-firing heartbeat alert pages someone when the alerting itself stops.",
+    caption: "Each step answers one question and links to the next, so one person can go from the page to the fix.",
+  },
   "arp-erp-crm-built-with-ai": {
     cover: { label: "Business systems \u00b7 AI", title: "ARP, ERP and CRM with AI: how NubiCode builds them as one\u00a0system", accent: "AI drafts. People approve the money.", chips: ["CRM: customers and deals", "ERP: orders and stock", "ARP: money in and out"], sub: "blog.nubicode.com" },
     diagram: [1200, 720, "ARP, ERP and CRM with AI", "One database, three views, and a person on every money move",
